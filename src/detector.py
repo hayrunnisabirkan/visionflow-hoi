@@ -14,7 +14,9 @@ class DetectedObject:
     bbox: tuple[int, int, int, int] 
 
 class Detector:
-    def __init__(self, model_name: str = "yolo11n.pt") -> None:
+    def __init__(self, model_name: str = "yolo11n.pt",
+conf_threshold: float = 0.4) -> None:
+        self.conf_threshold = conf_threshold
 
         self.device = 0 if torch.cuda.is_available() else "cpu"
         self.model = YOLO(model_name) 
@@ -26,6 +28,7 @@ class Detector:
             persist=True,
             tracker="bytetrack.yaml",
             verbose=False, 
+            conf=self.conf_threshold,
             device=self.device,
         ) 
         detections: list[DetectedObject] = []
@@ -44,6 +47,6 @@ class Detector:
                 track_id=int(tid),
                 class_name=self.model.names[cls],
                 conf=float(conf),
-                bbox=(box[0], box[1], box[2], box[3]),
+                bbox=(int(box[0]), int(box[1]), int(box[2]), int(box[3])),
             ))
         return detections      
