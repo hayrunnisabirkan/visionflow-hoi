@@ -7,6 +7,16 @@ from ultralytics import YOLO
 import cv2
 import mediapipe as mp
 
+
+HAND_CONNECTIONS = [
+    (0, 1), (1, 2), (2, 3), (3, 4),          # başparmak
+    (0, 5), (5, 6), (6, 7), (7, 8),          # işaret
+    (9, 10), (10, 11), (11, 12),             # orta
+    (13, 14), (14, 15), (15, 16),            # yüzük
+    (0, 17), (17, 18), (18, 19), (19, 20),   # serçe
+    (5, 9), (9, 13), (13, 17),               # avuç çizgisi
+]
+
 @dataclass 
 class DetectedObject:
 
@@ -101,4 +111,24 @@ class HandTracker:
 
     def close(self) -> None:
         """MediaPipe kaynağını kapatır."""
-        self.landmarker.close()    
+        self.landmarker.close()  
+
+def draw_hands(frame, hands: list[HandData]) -> None:
+    for hand in hands:
+        pts = hand.landmarks_px
+        for a, b in HAND_CONNECTIONS:
+            cv2.line(frame, pts[a], pts[b], (0, 255, 0), 2)    # yeşil kemik
+        for p in pts:
+            cv2.circle(frame, p, 4, (255, 255, 255), -1)       # beyaz eklem
+        cv2.circle(frame, hand.palm_center, 8, (0, 0, 255), -1)
+        cv2.putText(frame, hand.handedness, hand.palm_center,
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)  
+
+def draw_objects(frame, objects: list[DetectedObject]) -> None:
+    for obj in objects:
+        x1, y1, x2, y2 = obj.bbox
+        cv2.rectangle(frame, (x1, y1), (x2, y2), (255, 0, 0), 2)   # mavi kutu
+        label = f"#{obj.track_id} {obj.class_name} {obj.conf:.2f}"
+        # Kutu ekranın en üstündeyse yazı dışarı taşmasın diye en az 15
+        cv2.putText(frame, label, (x1, max(y1 - 8, 15)),
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 0, 0), 2)                  

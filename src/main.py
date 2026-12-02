@@ -2,12 +2,15 @@ import cv2
 import time
 
 from src.camera import VideoStream
-from src.detector import HandTracker
+from src.detector import Detector, HandTracker, draw_hands, draw_objects
 CAMERA_SOURCE = 0
 WINDOW_NAME = "VisionFlow-HOI"
-HAND_MODEL_PATH = "models/hand_landmarker.task"
+HAND_MODEL_PATH = "models/hand_landmarker.task" 
+YOLO_MODEL = "yolo11n.pt"
+CONF_THRESHOLD = 0.4
 
 def main() -> None:
+    detector = Detector(YOLO_MODEL, CONF_THRESHOLD)
     hand_tracker = HandTracker(HAND_MODEL_PATH)
     start_time = time.perf_counter()
     last_ts = -1
@@ -32,11 +35,11 @@ def main() -> None:
             if timestamp_ms <= last_ts:
                 timestamp_ms = last_ts +1
             last_ts = timestamp_ms
+            objects = detector.detect(frame)
             hands = hand_tracker.detect(frame, timestamp_ms)
-            for hand in hands:
-                cv2.circle(frame, hand.palm_center,8, (0,0,255), -1)
-                cv2.putText(frame, hand.handedness, hand.palm_center,
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0,0,255), 2)
+
+            draw_objects(frame, objects)
+            draw_hands(frame, hands)
             
 
             cv2.putText(
