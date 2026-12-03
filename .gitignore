@@ -5,3 +5,5 @@ models/*.task
 outputs/
 data/*.mp4
 PROGRESS.md
+AGENTS.md
+docs/
