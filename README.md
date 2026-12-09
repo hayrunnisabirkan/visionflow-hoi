@@ -14,7 +14,7 @@ verifies that a defined procedure (SOP) is followed in the correct order, and ge
 ![PyTorch](https://img.shields.io/badge/PyTorch-CUDA-EE4C2C?logo=pytorch&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 
-<!-- ![Demo](assets/demo.gif) -->
+![Demo](assets/demo.gif)
 
 </div>
 
