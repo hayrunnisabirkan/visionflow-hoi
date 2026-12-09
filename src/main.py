@@ -14,7 +14,7 @@ CONF_THRESHOLD = 0.4
 PIXEL_THRESHOLD = 40 
 DEBOUNCE_SEC = 0.5
 IGNORED_CLASSES = {"person"}
-SOP = ["bottle", "cup", "cell phone"]
+SOP = ["bottle", "cell phone"]
 ERROR_SHOW_SEC = 3.0
 
 
