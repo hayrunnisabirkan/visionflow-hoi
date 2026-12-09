@@ -16,6 +16,8 @@ verifies that a defined procedure (SOP) is followed in the correct order, and ge
 
 ![Demo](assets/demo.gif)
 
+<sub>Live demo: hand landmarks, tracked objects with IDs, contact timing and the SOP checklist (top right).</sub>
+
 </div>
 
 ---
@@ -173,7 +175,7 @@ All queries are parameterized (`?`), which protects against SQL injection.
 - MediaPipe runs on the CPU; running YOLO and MediaPipe in separate threads could raise FPS.
 - A short "release tolerance" (e.g. 0.2 s) could bridge brief contact drops.
 - The SOP could be loaded from a JSON/YAML file.
-
+- The small `yolo11n` model sometimes confuses a phone held from the back with a `remote`; a larger model (`yolo11s`/`yolo11m`) or fine-tuning would reduce this.
 ---
 
 ## 🛠️ Tech stack
