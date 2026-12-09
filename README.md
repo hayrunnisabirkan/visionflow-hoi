@@ -130,7 +130,7 @@ All settings are at the top of `src/main.py`:
 
 | Constant | Default | Meaning |
 |---|---|---|
-| `SOP` | `["bottle", "cup", "cell phone"]` | Expected step order (COCO class names) |
+| `SOP` | `["bottle", "cell phone"]` | Expected step order (COCO class names) |
 | `PIXEL_THRESHOLD` | `40` | Palm-to-box contact distance (px) |
 | `DEBOUNCE_SEC` | `0.5` | Time required to confirm a contact |
 | `CONF_THRESHOLD` | `0.4` | YOLO confidence threshold |
