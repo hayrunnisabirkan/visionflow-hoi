@@ -5,6 +5,7 @@ from src.camera import VideoStream
 from src.detector import Detector, HandTracker, draw_hands, draw_objects
 from src.interaction import InteractionTracker
 from src.workflow import WorkflowMonitor
+from src.logger import SessionLogger
 CAMERA_SOURCE = 0
 WINDOW_NAME = "VisionFlow-HOI"
 HAND_MODEL_PATH = "models/hand_landmarker.task" 
@@ -22,6 +23,7 @@ def main() -> None:
     hand_tracker = HandTracker(HAND_MODEL_PATH)
     interaction = InteractionTracker(PIXEL_THRESHOLD, DEBOUNCE_SEC)
     workflow = WorkflowMonitor(SOP)
+    logger = SessionLogger()
     seen: set[tuple[str, int]] = set()  
     error_text = ""
     error_until = 0.0
@@ -60,10 +62,14 @@ def main() -> None:
                 if key in seen:
                     continue                        
                 seen.add(key)
-                result = workflow.on_contact(interaction.states[key].class_name)
+                name = interaction.states[key].class_name
+                result = workflow.on_contact(name)
                 if result == "error":
                     error_text = workflow.errors[-1]
                     error_until = now + ERROR_SHOW_SEC
+                    logger.add("sira_hatasi", now, now, name, key[1], key[0], error_text)
+                elif result == "done":
+                    logger.add("tamamlandi", now, now, description="Prosedur tamamlandi")
             seen &= set(confirmed)         
             for i, (hand_name, obj_id) in enumerate(confirmed):
                 state = interaction.states[(hand_name, obj_id)]
@@ -108,7 +114,14 @@ def main() -> None:
 
             if cv2.waitKey(1) & 0xFF == ord("q"):
                 break
-    interaction.finish(time.perf_counter())            
+    interaction.finish(time.perf_counter())   
+    for ev in interaction.events:                   
+        logger.add_interaction(ev)
+    print("CSV kaydedildi:", logger.write_csv())   
+    print("SQLite kaydedildi:", logger.write_sqlite())
+    print("Nesne toplamları (SQL):")
+    for obj, secs in logger.object_totals():
+        print(f"  {obj}: {secs} sn")      
     print("\n--- Oturum özeti ---")
     for label, secs in interaction.total_time.items():
         print(f"{label}: {secs:.1f} sn")
