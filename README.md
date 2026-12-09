@@ -103,7 +103,7 @@ Objects not in the SOP (book, scissors…) are ignored. Each contact is sent to 
 ## 🚀 Installation
 
 ```bash
-git clone https://github.com/<your-username>/visionflow-hoi.git
+git clone https://github.com/hayrunnisabirkan/visionflow-hoi.git
 cd visionflow-hoi
 python -m venv .venv
 .venv\Scripts\Activate.ps1            # macOS/Linux: source .venv/bin/activate
