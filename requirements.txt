@@ -1,0 +1,6 @@
+# PyTorch'u önce pytorch.org'daki seçiciden (CUDA sürümüne göre) kurun.
+# GPU yoksa aşağıdaki paketler CPU sürümüyle de çalışır.
+opencv-python>=5.1
+numpy>=2.5
+ultralytics
+mediapipe>=1.2
