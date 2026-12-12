@@ -56,12 +56,14 @@ Each module has a single responsibility:
 
 | Module | Responsibility |
 |---|---|
-| `src/camera.py` | Safely manages the camera / video source via a context manager |
-| `src/detector.py` | YOLO + ByteTrack object tracking, MediaPipe hand landmarks, drawing |
-| `src/interaction.py` | Geometry, contact candidates, debouncing, durations and events |
-| `src/workflow.py` | State machine that enforces the SOP order |
-| `src/logger.py` | CSV + SQLite logging, SQL summary queries |
-| `src/main.py` | Main loop, configuration, on-screen UI |
+| `src/visionflow/io/camera.py` | Safely manages the camera / video source via a context manager |
+| `src/visionflow/io/detector.py` | YOLO + ByteTrack object tracking, MediaPipe hand landmarks, drawing |
+| `src/visionflow/core/interaction.py` | Geometry, contact candidates, debouncing, durations and events |
+| `src/visionflow/core/workflow.py` | State machine that enforces the SOP order |
+| `src/visionflow/io/logger.py` | CSV + SQLite logging, SQL summary queries |
+| `app/main.py` | Main loop, configuration, on-screen UI (thin driver) |
+
+`core/` holds pure, hardware-free logic (easy to unit test); `io/` talks to the camera, models and files.
 
 ---
 
@@ -113,6 +115,7 @@ python -m venv .venv
 # 1) PyTorch: install with the command from the selector at https://pytorch.org (match your CUDA version)
 # 2) Other dependencies:
 pip install -r requirements.txt
+pip install -e . --no-deps            # installs the visionflow package (editable)
 ```
 
 Download the hand model into the `models/` folder:
@@ -123,12 +126,12 @@ YOLO weights (`yolo11n.pt`) are downloaded automatically on first run.
 ## ▶️ Usage
 
 ```bash
-python -m src.main
+python app/main.py
 ```
 
-Press `q` in the video window to quit. A session summary is printed to the terminal on exit.
+Run it from the project root. Press `q` in the video window to quit. A session summary is printed to the terminal on exit.
 
-All settings are at the top of `src/main.py`:
+All settings are at the top of `app/main.py`:
 
 | Constant | Default | Meaning |
 |---|---|---|
