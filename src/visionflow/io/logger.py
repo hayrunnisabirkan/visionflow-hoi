@@ -6,7 +6,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from src.interaction import InteractionEvent
+from visionflow.core.interaction import InteractionEvent
 
 FIELDS = ["oturum_id", "olay_tipi", "nesne", "track_id", "el",
           "baslangic", "bitis", "sure_sn", "aciklama"]

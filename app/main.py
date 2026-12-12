@@ -1,11 +1,11 @@
 import cv2
 import time
 
-from src.camera import VideoStream
-from src.detector import Detector, HandTracker, draw_hands, draw_objects
-from src.interaction import InteractionTracker
-from src.workflow import WorkflowMonitor
-from src.logger import SessionLogger
+from visionflow.io.camera import VideoStream
+from visionflow.io.detector import Detector, HandTracker, draw_hands, draw_objects
+from visionflow.core.interaction import InteractionTracker
+from visionflow.core.workflow import WorkflowMonitor
+from visionflow.io.logger import SessionLogger
 CAMERA_SOURCE = 0
 WINDOW_NAME = "VisionFlow-HOI"
 HAND_MODEL_PATH = "models/hand_landmarker.task" 

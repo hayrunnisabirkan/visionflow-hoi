@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:   # sadece tip ipucu için; çalışırken YOLO'yu yüklemez
-    from src.detector import DetectedObject, HandData
+    from visionflow.io.detector import DetectedObject, HandData
 
 Box = tuple[int, int, int, int]   # (x1, y1, x2, y2)
 Point = tuple[int, int]           # (x, y)
