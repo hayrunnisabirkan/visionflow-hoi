@@ -4,3 +4,4 @@ __pycache__/
 models/*.task
 outputs/
 data/*.mp4
+*.egg-info/
